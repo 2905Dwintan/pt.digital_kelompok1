@@ -27,7 +27,6 @@
                         <th>Link</th>
                         <th>Name Account</th>
                         <th>Platform</th>
-                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
@@ -50,14 +49,6 @@
                         <td>{{ $socialMedia->name_account }}</td>
                         <td>{{ $socialMedia->platform }}</td>
                         <td>
-                            <div class="form-switch">
-                                <input class="form-check-input" type="checkbox" id="status-{{ $socialMedia->id }}"
-                                    {{ $socialMedia->active ? 'checked' : '' }}
-                                    onclick="toggleStatus({{ $socialMedia->id }})">
-                                <label class="form-check-label" for="status-{{ $socialMedia->id }}"></label>
-                            </div>
-                        </td>
-                        <td>
                             <div class="d-flex gap-2">
                                 <a href="{{ route('social-media.edit', $socialMedia) }}" class="btn btn-sm btn-warning">
                                     <i class="bx bx-edit-alt me-1"></i> Edit
@@ -65,7 +56,8 @@
                                 <form action="{{ route('social-media.destroy', $socialMedia) }}" method="POST" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this social media?')">
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure you want to delete this social media?')">
                                         <i class="bx bx-trash me-1"></i> Delete
                                     </button>
                                 </form>
@@ -74,7 +66,7 @@
                     </tr>
                     @empty
                     <tr>
-                        <td colspan="7" class="text-center">No social media found</td>
+                        <td colspan="6" class="text-center">No social media found</td>
                     </tr>
                     @endforelse
                 </tbody>
@@ -82,30 +74,4 @@
         </div>
     </div>
 </div>
-
-<script>
-function toggleStatus(id) {
-    if (confirm('Are you sure you want to change the status of this social media?')) {
-        fetch(`/social-media/${id}/toggle-status`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            }
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                alert(data.message);
-            } else {
-                alert('Error: ' + data.message);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            alert('An error occurred while updating status.');
-        });
-    }
-}
-</script>
 @endsection

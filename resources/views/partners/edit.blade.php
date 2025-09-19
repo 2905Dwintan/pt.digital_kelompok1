@@ -16,7 +16,8 @@
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
-                        <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name" value="{{ old('name', $partner->name) }}" required>
+                        <input type="text" class="form-control @error('name') is-invalid @enderror" id="name" name="name"
+                               value="{{ old('name', $partner->name) }}" required>
                         @error('name')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -24,7 +25,8 @@
 
                     <div class="mb-3">
                         <label for="description" class="form-label">Description</label>
-                        <textarea class="form-control @error('description') is-invalid @enderror" id="description" name="description" rows="6" required>{{ old('description', $partner->description) }}</textarea>
+                        <textarea class="form-control @error('description') is-invalid @enderror" id="description"
+                                  name="description" rows="6" required>{{ old('description', $partner->description) }}</textarea>
                         @error('description')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -36,7 +38,8 @@
                         <label for="photo" class="form-label">Photo</label>
                         @if($partner->photo)
                             <div class="mb-2">
-                                <img src="{{ Storage::url($partner->photo) }}" alt="Current Photo" class="img-thumbnail mb-2" style="max-height: 200px;">
+                                <img src="{{ Storage::url($partner->photo) }}" alt="Current Photo"
+                                     class="img-thumbnail mb-2" style="max-height: 200px;">
                                 <div class="form-text">Current photo (leave blank to keep)</div>
                             </div>
                         @endif
@@ -45,18 +48,6 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                         <div class="form-text">Recommended size: 300x300 pixels, Max 2MB</div>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="active" class="form-label">Status</label>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="active" id="active_yes" value="1" {{ $partner->active ? 'checked' : '' }}>
-                            <label class="form-check-label" for="active_yes">Active</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="active" id="active_no" value="0" {{ !$partner->active ? 'checked' : '' }}>
-                            <label class="form-check-label" for="active_no">Inactive</label>
-                        </div>
                     </div>
                 </div>
             </div>

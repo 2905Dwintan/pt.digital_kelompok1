@@ -41,28 +41,28 @@ require __DIR__.'/auth.php';
 Route::middleware(['auth', 'verified'])->group(function () {
 
     // Dashboard — HANYA untuk admin
-    Route::get('/dashboard', [DashboardController::class, 'index'])
+    Route::get('admin/dashboard', [DashboardController::class, 'index'])
         ->middleware('admin') // <-- INI KUNCI!
         ->name('dashboard');
 
     // Profile — untuk SEMUA user (admin & user biasa)
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('admin/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('admin/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('admin/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Admin CRUD — HANYA untuk admin
     Route::middleware('admin')->group(function () {
-        Route::resource('hero', HeroController::class);
-        Route::resource('about', AboutController::class);
-        Route::resource('services', ServiceController::class);
-        Route::resource('team-members', TeamMemberController::class);
-        Route::resource('gallery', GalleryController::class);
-        Route::resource('testimonials', TestimonialController::class);
-        Route::resource('history', HistoryController::class);
-        Route::resource('partners', PartnerController::class);
-        Route::resource('contact', ContactController::class);
-        Route::resource('social-media', SocialMediaController::class);
-        Route::resource('projects', ProjectController::class);
+        Route::resource('admin/hero', HeroController::class);
+        Route::resource('admin/about', AboutController::class);
+        Route::resource('admin/services', ServiceController::class);
+        Route::resource('admin/team-members', TeamMemberController::class);
+        Route::resource('admin/gallery', GalleryController::class);
+        Route::resource('admin/testimonials', TestimonialController::class);
+        Route::resource('admin/history', HistoryController::class);
+        Route::resource('admin/partners', PartnerController::class);
+        Route::resource('admin/contact', ContactController::class);
+        Route::resource('admin/social-media', SocialMediaController::class);
+        Route::resource('admin/projects', ProjectController::class);
     });
 
 });
